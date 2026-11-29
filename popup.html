@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>CII quick-check</title>
+<style>
+:root{--bg:#fff;--fg:#1a1d21;--mut:#5f6b76;--line:#d9dee3;--acc:#0b5fa5;--card:#f3f6f9;--bad:#b3261e;--ok:#1b7a43}
+@media(prefers-color-scheme:dark){:root{--bg:#16191d;--fg:#e8ebee;--mut:#9aa6b2;--line:#303740;--acc:#5aa9e6;--card:#1f242a;--bad:#ff8a80;--ok:#6fd49a}}
+body{width:640px;margin:0;padding:14px;background:var(--bg);color:var(--fg);font:13px/1.4 system-ui,sans-serif}
+h1{font-size:15px;margin:0 0 8px}h3{font-size:12px;margin:10px 0 4px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.row{display:flex;gap:8px;margin-bottom:6px;align-items:end}
+label{display:flex;flex-direction:column;font-size:11px;color:var(--mut);gap:2px;flex:1}
+input,select{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:4px;font:inherit;width:100%;box-sizing:border-box}
+input[type=checkbox]{width:auto}
+.leg{background:var(--card);border-radius:8px;padding:8px;margin-bottom:6px}
+button{background:var(--acc);color:#fff;border:0;border-radius:5px;padding:6px 10px;cursor:pointer;font:inherit}
+button.g{background:transparent;color:var(--acc);border:1px solid var(--line)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.box{background:var(--card);border-radius:8px;padding:10px}
+.big{font-size:20px;font-weight:600}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.kv{display:flex;justify-content:space-between;font-size:12px;margin-top:3px}
+details{background:var(--card);border-radius:8px;padding:6px 10px;margin-top:8px}summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}td,th{padding:3px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.ins li{margin-bottom:4px}.note,.ref{font-size:10.5px;color:var(--mut)}a{color:var(--acc)}
+.ref li{margin-bottom:5px}.tot{font-size:15px;font-weight:600;margin-top:8px}
+</style></head><body>
+<h1>CII quick-check – indicative A–E rating</h1>
+<div class="row">
+ <label>Ship type<select id="type"></select></label>
+ <label>Reporting year<select id="year"></select></label>
+ <label>Fuel<select id="fuel"></select></label>
+ <label>Fuel CO₂ factor (t/t)<input id="cf" type="number" value="3.151" step="0.001" min="0"></label>
+</div>
+<div class="row">
+ <label>Deadweight (DWT)<input id="dwt" type="number" value="82000" min="1"></label>
+ <label>Distance travelled in year (nm)<input id="nm" type="number" value="55000" min="1"></label>
+ <label>Annual fuel burn (t)<input id="burn" type="number" value="5500" min="0"></label>
+</div>
+<div class="note">Enter calendar-year totals: fuel burned and distance sailed in the same year as the reporting year. A representative voyage scaled to a year also works.</div>
+<div class="row" style="margin-top:8px"><button id="copy">Copy summary</button><button class="g" id="reset">Reset</button></div>
+
+<div class="res">
+ <div class="box"><h3 style="margin-top:0">Attained CII</h3><div class="big" id="act">–</div>
+  <div class="kv"><span>Unit</span><span>g CO₂ / (dwt·nm)</span></div>
+  <div class="kv"><span>CO₂ from fuel</span><b id="co2">–</b></div>
+  <div class="kv"><span>Transport work</span><b id="work">–</b></div>
+  <div class="kv"><span>Capacity used (reference line)</span><b id="cap">–</b></div></div>
+ <div class="box"><h3 style="margin-top:0">Indicative rating</h3><div class="big" id="grade">–</div>
+  <div class="kv"><span>Required CII</span><b id="req">–</b></div>
+  <div class="kv"><span>2019 reference line</span><b id="ref">–</b></div>
+  <div class="kv"><span>Reduction factor (Z)</span><b id="z">–</b></div>
+  <div class="kv"><span>Attained / required</span><b id="ratio">–</b></div></div>
+</div>
+
+<details open><summary>Rating bands (g CO₂ / dwt·nm)</summary><table id="bands"></table></details>
+<details open><summary>Insights</summary><ul class="ins" id="ins"></ul></details>
+<details><summary>Fuel burn for each band (same distance)</summary><table id="target"></table>
+ <div class="note">At unchanged DWT and distance, annual tonnes of fuel needed to sit at the upper limit of each rating (using the same CO₂ factor). Rating E has no upper limit.</div></details>
+<details><summary>Method &amp; references</summary><div class="ref" id="refs"></div></details>
+<div class="note" style="margin-top:8px">Indicative quick-check only: not verified IMO DCS data, no G5 correction factors or voyage adjustments, and not a compliance statement. DWT-based ship types only (ro-ro/cruise use GT and are excluded). Runs locally; no data leaves your browser.</div>
+<div class="note" style="margin-top:6px;text-align:center">Developed by <a href="https://ingeniat.pro" target="_blank" rel="noopener noreferrer">Ingeniat</a></div>
+<script src="popup.js"></script></body></html>

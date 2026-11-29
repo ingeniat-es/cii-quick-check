@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "CII Quick-Check"
+version: "0.1.1"
+date-released: 2026-11-29
+license: MIT
+abstract: "Offline Chrome extension for indicative IMO CII A–E screening."
+authors:
+  - name: "Ingeniat Estudios y Proyectos SL"
+    website: "https://ingeniat.pro"
+url: "https://chromewebstore.google.com/detail/cii-quick-check/mhobokddidimabmjocgllmhokgdfmonn"
